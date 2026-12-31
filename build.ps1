@@ -40,14 +40,9 @@ $arguments = @(
     '/langversion:5'
     '/optimize+'
     "/out:$executable"
-    "/win32manifest:$(Join-Path $PSScriptRoot 'app.manifest')"
-    "/win32icon:$(Join-Path $PSScriptRoot 'assets\nondara.ico')"
-    "/resource:$(Join-Path $PSScriptRoot 'LICENSE'),LICENSE"
 )
-$arguments += & (Join-Path $PSScriptRoot 'assets\CompilePet.ps1') -Root $PSScriptRoot -Compiler $compiler
 $arguments += $references | ForEach-Object { "/reference:$(Join-Path $frameworkPath $_)" }
-$arguments += Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.cs' -File |
-    Sort-Object Name | ForEach-Object { $_.FullName }
+$arguments += & (Join-Path $PSScriptRoot 'tools\GetAppInputs.ps1') -Compiler $compiler
 
 & $compiler @arguments
 if ($LASTEXITCODE -ne 0) {
@@ -74,14 +69,16 @@ if ($Package) {
         'Install.ps1' = Join-Path $PSScriptRoot 'installer\Install.ps1'
         'Uninstall.ps1' = Join-Path $PSScriptRoot 'installer\Uninstall.ps1'
         'docs/design.md' = Join-Path $PSScriptRoot 'docs\design.md'
+        'docs/guide.md' = Join-Path $PSScriptRoot 'docs\guide.md'
+        'docs/development.md' = Join-Path $PSScriptRoot 'docs\development.md'
+        'docs/templates/course-template.xlsx' = Join-Path $PSScriptRoot 'docs\templates\course-template.xlsx'
     }
     Copy-Item -LiteralPath $files['Preview.cmd'] -Destination (Join-Path $outputDirectory 'Preview.cmd') -Force
-    foreach ($assetName in 'preview.png', 'preview-light.png', 'datetime.png', 'time-grid.png', 'settings.png', 'task-form.png', 'reminders.png', 'edit-preset.png', 'priority.png', 'dial-fonts.png',
-        'dial-gold.gif', 'brand.gif', 'brand-dark.gif', 'companion.gif', 'cat-return.gif', 'pet-settings.png', 'semester.png', 'gantt.png', 'calendar.png', 'courses.png', 'course-import.png', 'course-edit.png', 'course-template.xlsx', 'archive.png',
-        'ledger.png', 'ledger-entry.png', 'journal.png', 'journal-editor.png', 'archive-groups.png') {
-        $preview = Join-Path $PSScriptRoot "docs\$assetName"
-        if (Test-Path -LiteralPath $preview -PathType Leaf) {
-            $files["docs/$assetName"] = $preview
+    $media = @{ screenshots = '*.png'; animations = '*.gif' }
+    foreach ($folder in $media.Keys) {
+        $path = Join-Path $PSScriptRoot "docs\$folder"
+        foreach ($item in Get-ChildItem -LiteralPath $path -File -Filter $media[$folder]) {
+            $files["docs/$folder/$($item.Name)"] = $item.FullName
         }
     }
     try {

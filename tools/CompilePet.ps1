@@ -5,9 +5,10 @@ $ErrorActionPreference = 'Stop'
 $out = Join-Path $Root 'dist\generated'
 $null = New-Item -Path $out -ItemType Directory -Force
 $pack = Join-Path $out 'kitten.pack'
-$assets = Join-Path $Root 'assets'
-$sources = @((Join-Path $assets 'PetAtlas.cs'), (Join-Path $assets 'PetMotion.cs'),
-             (Join-Path $Root 'KittenFilm.cs'), (Join-Path $Root 'KittenFilm.Activities.cs'))
+$assets = Join-Path $Root 'assets\companion'
+$companion = Join-Path $Root 'src\Companion'
+$sources = @((Join-Path $PSScriptRoot 'PetAtlas.cs'), (Join-Path $PSScriptRoot 'PetMotion.cs'),
+             (Join-Path $companion 'KittenFilm.cs'), (Join-Path $companion 'KittenFilm.Activities.cs'))
 $inputs = @($PSCommandPath) + $sources + @(Get-ChildItem -LiteralPath $assets -Filter 'kitten-*.png' | ForEach-Object { $_.FullName })
 if (-not (Test-Path -LiteralPath $pack) -or
     ($inputs | Where-Object { (Get-Item -LiteralPath $_).LastWriteTimeUtc -ge (Get-Item -LiteralPath $pack).LastWriteTimeUtc })) {

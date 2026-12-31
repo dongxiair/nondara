@@ -11,10 +11,11 @@ try {
     $references = @('System.Drawing.dll', 'System.Windows.Forms.dll', 'Accessibility.dll', 'System.Web.Extensions.dll',
         'System.IO.Compression.dll', 'System.Xml.Linq.dll') |
         ForEach-Object { "/r:$(Join-Path $framework $_)" }
-    $petResource = & (Join-Path $root 'assets\CompilePet.ps1') -Root $root -Compiler $compiler
-    $sources = Get-ChildItem -LiteralPath $root -Filter '*.cs' -File | ForEach-Object { $_.FullName }
+    $appInputs = & (Join-Path $root 'tools\GetAppInputs.ps1') -Compiler $compiler
+    $previews = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'preview') -File -Filter '*.cs' |
+        Sort-Object Name | ForEach-Object { $_.FullName }
     $main = if ($ControlsOnly) { "nondara.ControlPreview" } elseif ($ArtOnly) { "nondara.ArtPreview" } else { "nondara.BrandPreview" }
-    & $compiler /nologo /target:exe /codepage:65001 /langversion:5 /optimize+ "/main:$main" @references "/out:$executable" "/win32manifest:$(Join-Path $root 'app.manifest')" "/win32icon:$(Join-Path $root 'assets\nondara.ico')" $petResource @sources (Join-Path $PSScriptRoot 'ControlPreview.cs') (Join-Path $PSScriptRoot 'BrandPreview.cs') (Join-Path $PSScriptRoot 'ArtPreview.cs') (Join-Path $PSScriptRoot 'DesktopLayerSmoke.cs')
+    & $compiler /nologo /target:exe /codepage:65001 /langversion:5 /optimize+ "/main:$main" @references "/out:$executable" @appInputs @previews (Join-Path $PSScriptRoot 'ui\DesktopLayerSmoke.cs')
     if ($LASTEXITCODE -ne 0) { throw "Preview compilation failed with code $LASTEXITCODE." }
     $mode = if ($TravelOnly) { 'travel' } else { 'standard' }
     & $executable ([IO.Path]::GetFullPath($OutputDirectory)) $mode

@@ -11,7 +11,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $output = Split-Path -Parent $Application
 $meta = [Diagnostics.FileVersionInfo]::GetVersionInfo($Application)
 $name = "$([IO.Path]::GetFileNameWithoutExtension($Application))-$($meta.ProductVersion)-Setup.exe"
-$manifest = Join-Path $root 'app.manifest'
+$manifest = Join-Path $root 'src\app.manifest'
 if (([xml](Get-Content -LiteralPath $manifest -Encoding UTF8 -Raw)).assembly.assemblyIdentity.version -ne $meta.FileVersion) {
     throw 'Product version and Windows application manifest differ.'
 }
@@ -41,10 +41,10 @@ try {
         '/nologo','/target:winexe','/platform:anycpu','/codepage:65001','/langversion:5','/optimize+','/define:SETUP'
         '/reference:System.dll','/reference:System.Core.dll','/reference:System.IO.Compression.dll'
         '/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll'
-        "/win32manifest:$manifest", "/win32icon:$(Join-Path $root 'assets\nondara.ico')", "/out:$candidate"
+        "/win32manifest:$manifest", "/win32icon:$(Join-Path $root 'assets\brand\nondara.ico')", "/out:$candidate"
         "/resource:$payload,Payload.zip", "/resource:$banner,Banner.png"
         "/resource:$(Join-Path $root 'LICENSE'),LICENSE"
-        (Join-Path $root 'VersionInfo.cs')
+        (Join-Path $root 'src\VersionInfo.cs')
         (Join-Path $PSScriptRoot 'Setup.cs')
         $digest
     )

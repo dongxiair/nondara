@@ -17,7 +17,7 @@ $folder = [IO.Path]::GetFullPath((Join-Path $OutputDirectory $Mode))
 $null = New-Item -ItemType Directory -Path $folder -Force
 $runner = Join-Path ([IO.Path]::GetTempPath()) "nondara-Display2-$([Guid]::NewGuid().ToString('N')).exe"
 try {
-    & $compiler /nologo /target:exe /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Core.dll /langversion:5 /codepage:65001 "/win32manifest:$(Join-Path $root 'app.manifest')" "/win32icon:$(Join-Path $root 'assets\nondara.ico')" "/out:$runner" (Join-Path $PSScriptRoot 'SecondDisplay.cs')
+    & $compiler /nologo /target:exe /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Core.dll /langversion:5 /codepage:65001 "/win32manifest:$(Join-Path $root 'src\app.manifest')" "/win32icon:$(Join-Path $root 'assets\brand\nondara.ico')" "/out:$runner" (Join-Path $PSScriptRoot 'desktop\SecondDisplay.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Display test did not compile.' }
     if ($StartupOnly) { & $runner $target $folder $Mode --startup-only }
     elseif ($MenusOnly) { & $runner $target $folder $Mode --menus-only }
