@@ -2,7 +2,9 @@
 
 一款集时间管理、日程规划与生活记录于一体的 Windows 桌面软件。
 
-**1.0.3 正式版** · 作者 **冬夏ir** · Windows 10 / 11 · .NET Framework 4.8
+**[下载未央 1.0.3 正式版（Windows 安装包 · EXE）](https://github.com/dongxiair/nondara/releases/download/v1.0.3/nondara-1.0.3-Setup.exe)** · [版本说明与校验值](https://github.com/dongxiair/nondara/releases/tag/v1.0.3)
+
+Windows 10 / 11 · .NET Framework 4.8 · 作者 **冬夏ir**
 
 [使用指南](docs/guide.md) · [课程表模板](docs/templates/course-template.xlsx) · [开发指南](docs/development.md) · [设计说明](docs/design.md) · [许可协议](LICENSE)
 
@@ -17,7 +19,7 @@
 
 ## 开始使用
 
-已有安装包时，双击 `nondara-1.0.3-Setup.exe`。升级前先从托盘退出旧版。自定义安装、数据位置与快捷键见[使用指南](docs/guide.md#运行与安装)。
+下载后双击 `nondara-1.0.3-Setup.exe` 即可安装。升级前请先从托盘退出旧版。自定义安装、数据位置与快捷键见[使用指南](docs/guide.md#运行与安装)。
 
 从源码运行时，在项目根目录打开 PowerShell，执行以下命令。
 
