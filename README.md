@@ -4,6 +4,8 @@
 
 **1.0.3 正式版** · 作者 **冬夏ir**
 
+未央采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。你可以按协议出于非商业目的使用、修改和分发本软件。超出协议许可范围的商业用途需另行获得授权。再分发时请附上协议全文或[官方链接](https://polyformproject.org/licenses/noncommercial/1.0.0)。
+
 双击 `nondara-1.0.3-Setup.exe` 即可安装。首次安装时选择 `D:\application`，程序会安装到 `D:\application\nondara`。如果选中的目录已经叫 `nondara`，就直接使用该目录。
 升级前请先右击托盘图标，选择「退出未央」。安装程序会更新快捷方式与已启用的开机启动项。旧版自动生成的程序文件夹统一使用 `nondara`，自选数据目录保持不变。可在「设置 → 关于未央」查看版本、作者和实际数据位置。
 

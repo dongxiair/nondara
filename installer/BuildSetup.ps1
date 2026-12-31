@@ -43,6 +43,7 @@ try {
         '/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll'
         "/win32manifest:$manifest", "/win32icon:$(Join-Path $root 'assets\nondara.ico')", "/out:$candidate"
         "/resource:$payload,Payload.zip", "/resource:$banner,Banner.png"
+        "/resource:$(Join-Path $root 'LICENSE'),LICENSE"
         (Join-Path $root 'VersionInfo.cs')
         (Join-Path $PSScriptRoot 'Setup.cs')
         $digest

@@ -42,6 +42,7 @@ $arguments = @(
     "/out:$executable"
     "/win32manifest:$(Join-Path $PSScriptRoot 'app.manifest')"
     "/win32icon:$(Join-Path $PSScriptRoot 'assets\nondara.ico')"
+    "/resource:$(Join-Path $PSScriptRoot 'LICENSE'),LICENSE"
 )
 $arguments += & (Join-Path $PSScriptRoot 'assets\CompilePet.ps1') -Root $PSScriptRoot -Compiler $compiler
 $arguments += $references | ForEach-Object { "/reference:$(Join-Path $frameworkPath $_)" }
@@ -67,6 +68,7 @@ if ($Package) {
     $files = @{
         'nondara.exe' = $executable
         'README.md' = Join-Path $PSScriptRoot 'README.md'
+        'LICENSE' = Join-Path $PSScriptRoot 'LICENSE'
         'Preview.cmd' = Join-Path $PSScriptRoot 'installer\Preview.cmd'
         'Install.cmd' = Join-Path $PSScriptRoot 'installer\Install.cmd'
         'Install.ps1' = Join-Path $PSScriptRoot 'installer\Install.ps1'
